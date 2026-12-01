@@ -121,4 +121,8 @@ Code: MIT (see `LICENSE`). Data: see `data/README.md`.
 
 ## Citation
 
-Add the article citation and DOI here when published.
+Cite the code and data as:
+
+> Rolland, Z. and Perks, M. (2026) *Breamish sediment and macronutrient loads: code and data*, version 1.0. GitHub. https://github.com/CatchmentSci/Breamish-sediment-and-macronutrient-loads
+
+`CITATION.cff` holds the same citation (GitHub shows it under "Cite this repository"). Add the Zenodo DOI and the article citation here when they exist.

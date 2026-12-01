@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Breamish sediment and macronutrient loads: code and data"
+abstract: >-
+  MATLAB code and input data that reproduce the fine sediment, total nitrogen
+  and total phosphorus loads, storm-event discharge-turbidity hysteresis
+  analysis, tables and figures for the River Breamish, Northumberland, UK,
+  before floodplain reconnection.
+type: software
+authors:
+  - family-names: Rolland
+    given-names: Zara
+    alias: zararolland
+  - family-names: Perks
+    given-names: Matthew
+    affiliation: Newcastle University
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/CatchmentSci/Breamish-sediment-and-macronutrient-loads"
+keywords:
+  - fine sediment
+  - turbidity
+  - suspended sediment-discharge hysteresis
+  - particulate phosphorus
+  - sediment-associated nitrogen
+  - floodplain reconnection
