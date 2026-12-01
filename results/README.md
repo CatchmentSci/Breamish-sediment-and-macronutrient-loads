@@ -14,6 +14,7 @@ Written by `code/run_all.m`. Every file here can be rebuilt from `data/`.
 | `load_bootstrap_events.csv` | p05 | Monte Carlo sediment loads of the 14 selected storms (whole-day windows) |
 | `table4_hysteresis_classes.csv` | p06 | **Table 4.** Hysteresis classes, event numbers and sediment loads |
 | `table5_events.csv` | p06 | **Table 5.** HImid, turbidity and loads of the selected storms that are rule-based events |
+| `tableS1_antecedent_hysteresis.csv` | p06 | **Table S1.** Spearman correlation of HImid with antecedent flow (time since the previous flow peak and alternatives), with permutation p-values |
 | `composition_loads_kg_day.csv` | p07 | **Figures 4 and 5 data.** N and P composition loads (kg/day) |
 | `ea_rating_check.csv` | p10 | EA suspended-solids rating loads against turbidity loads, by period |
 | `long_term_annual_loads.csv` | p10 | Annual runoff and rating-based sediment loads, 2000–2024 |
@@ -45,7 +46,7 @@ Written by `code/run_all.m`. Every file here can be rebuilt from `data/`.
 | `qc_windows.csv`, `storm_inventory.csv`, `table5_event_qc.csv`, `qc_sensitivity.csv`, `US_turbidity_QC.csv` | p02 | QC windows, storm inventory, data quality of the selected storms, QC sensitivity, the quality-controlled turbidity record with flags |
 | `ea_ss_turbidity_pairs.csv` | p03 | EA samples paired with sonde turbidity, with the screening applied |
 | `load_bootstrap_variance.csv` | p05 | Share of load variance from each uncertainty source |
-| `events_rule_based.csv`, `storms_in_unfilled_gaps.csv` | p06 | Every detected event; storms missed by stage gaps |
+| `events_rule_based.csv`, `storms_in_unfilled_gaps.csv`, `event_antecedent.csv` | p06 | Every detected event; storms missed by stage gaps; antecedent-flow measures of the classified events |
 | `manning_n_samples.csv`, `discharge_n_scenarios.csv` | p08 | Manning's n draws; discharge and load scenarios |
 | `gauge_storm_volumes.csv`, `gauge_comparison_bands.csv`, `gauge_gap_fill.csv`, `gauge_storms_deployment.csv`, `gauge_flow_context.csv` | p09 | Gauge comparison and flow context |
 | `ea_high_flow_samples.csv` | p10 | EA high-flow samples against both ratings |

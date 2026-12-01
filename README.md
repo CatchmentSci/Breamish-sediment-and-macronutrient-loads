@@ -56,7 +56,7 @@ docs/                    method notes and checks
 | 3 | `p03_site_calibration` | Site turbidity–SSC calibration from EA suspended-solids samples (SSC = 1.12 × turbidity), with bootstrap slope draws | `intermediate/site_calibration.mat`, `Site_calibration.png` |
 | 4 | `p04_sediment_loads` | Sediment loads per TIMS period; published EXO calibrations as a sensitivity test | `sediment_loads_by_period.csv`, `sediment_loads_by_calibration.csv` |
 | 5 | `p05_load_bootstrap` | Monte Carlo uncertainty (10,000 replicates) for the calibration slope, Manning's n, QC, modelled gap flow and N and P analyses | `load_bootstrap_periods.csv`, `load_bootstrap_events.csv`, `Load_bootstrap.png` |
-| 6 | `p06_event_analysis` | Rule-based storm events, HImid and hysteresis classes; events not seen at the downstream sonde are not classified | `table4_hysteresis_classes.csv`, `table5_events.csv`, `Event_hysteresis.png` |
+| 6 | `p06_event_analysis` | Rule-based storm events, HImid and hysteresis classes; events not seen at the downstream sonde are not classified; HImid against antecedent flow | `table4_hysteresis_classes.csv`, `table5_events.csv`, `tableS1_antecedent_hysteresis.csv`, `Event_hysteresis.png` |
 | 7 | `p07_nutrient_composition` | N and P composition loads and figures | `composition_loads_kg_day.csv`, `Paper_*_Composition*.png` |
 | 8 | `p08_discharge_uncertainty` | Manning's n distributions and discharge scenarios | `manning_n_samples.csv`, `Discharge_n_uncertainty.png` |
 | 9 | `p09_gauge_comparison` | Sonde discharge against the Weetwood Bridge gauge; 2024 flow context | `gauge_*.csv`, `Gauge_comparison.png` |

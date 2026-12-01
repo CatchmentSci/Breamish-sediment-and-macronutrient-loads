@@ -54,10 +54,14 @@
 % matching event. Two selected storms (18 Feb 2024, 23 Mar 2025) do not pass
 % the event rules and are omitted.
 %
+% Antecedent  HImid of the classified events against the time since the
+%         previous flow peak in a continuous discharge record, and other
+%         measures of antecedent flow (section "Antecedent conditions").
+%
 % Outputs: results/diagnostics/events_rule_based.csv, results/diagnostics/storms_in_unfilled_gaps.csv,
-%   results/diagnostics/modelled_discharge_test.csv,
+%   results/diagnostics/modelled_discharge_test.csv, results/diagnostics/event_antecedent.csv,
 %   results/tables/table4_hysteresis_classes.csv, results/tables/table5_events.csv,
-%   results/figures/Event_hysteresis.png
+%   results/tables/tableS1_antecedent_hysteresis.csv, results/figures/Event_hysteresis.png
 
 clear; close all
 
@@ -276,6 +280,102 @@ fprintf('\nEvents with median load >= 10 t: %d, carrying %.0f%% of all event loa
     100 * sum(big.Load_t_P50) / sum(events.Load_t_P50));
 disp(big(:, {'Event', 'Peak', 'Qpeak_m3s', 'Class', 'DataQuality', 'Load_t_P50', 'SelectedStorm'}))
 
+%% Antecedent conditions and hysteresis strength
+% Does HImid of the classified events depend on the flow that preceded them?
+% Antecedent flow is taken from a continuous record: discharge as above
+% (measured, and modelled for gaps in the deployment), with the remaining
+% stage gaps filled by the same donor-gauge model (p01_stage_infill.m,
+% Qmodel), at the median n. The primary measure is the time from the
+% previous flow peak to the event start, a flow peak being any local maximum
+% with prominence >= antecedentProminence (0.5 m3/s, half the event
+% threshold), so rises too small to be events, and storms in unfilled stage
+% gaps, count. Alternatives test sensitivity to that definition. Spearman
+% correlation, two-sided p from nPerm permutations of HImid.
+% Outputs: results/diagnostics/event_antecedent.csv (per event),
+%   results/tables/tableS1_antecedent_hysteresis.csv (correlations).
+
+antecedentProminence = 0.5;   % m3/s at the median n
+nPerm = 20000;
+qMed = nRef / manningNMedian();                 % reference n -> median n
+infill = load(fullfile(paths.intermediate, 'stage_infill.mat'), 'time', 'Qmodel');
+[found, loc] = ismember(time, infill.time);
+Qgap = nan(size(time));
+Qgap(found) = infill.Qmodel(loc(found));
+Qa = Q;
+Qa(isnan(Qa)) = Qgap(isnan(Qa));
+Qa = Qa * qMed;
+fprintf('\nAntecedent flow: %.1f%% of the record from the donor-gauge model, %d readings missing\n', ...
+    100 * mean(isnan(Q) | qc.stageModelled), sum(isnan(Qa)));
+
+ca = find(cls ~= "Not classified");
+nA = numel(ca);
+startIdx = ev.StartIdx(ca);
+qPeakA = ev.Qpeak(ca) * qMed;
+
+% {column name, description, values}
+defs = cell(0, 3);
+for prom = [antecedentProminence 0.25 1]
+    [~, pk] = findpeaks(Qa, 'MinPeakProminence', prom);
+    isPk = false(size(Qa)); isPk(pk) = true;
+    defs(end + 1, :) = {sprintf('DaysSincePeak_prom%g', prom), ...
+        sprintf('Time since previous flow peak, prominence >= %g m3/s (d)', prom), ...
+        daysSinceLast(time, startIdx, repmat({isPk}, nA, 1))}; %#ok<SAGROW>
+end
+for f = [0.5 1]
+    defs(end + 1, :) = {sprintf('DaysSinceQ_%gxPeak', f), sprintf('Time since Q last >= %g x event peak (d)', f), ...
+        daysSinceLast(time, startIdx, arrayfun(@(j) Qa >= f * qPeakA(j), (1:nA)', 'UniformOutput', false))}; %#ok<SAGROW>
+end
+for e = [10 5]
+    thr = prctile(Qa, 100 - e);
+    defs(end + 1, :) = {sprintf('DaysSinceQ%d', e), sprintf('Time since Q last >= Q%d (%.1f m3/s) (d)', e, thr), ...
+        daysSinceLast(time, startIdx, repmat({Qa >= thr}, nA, 1))}; %#ok<SAGROW>
+end
+for d = [3 7 14]
+    w = round(d * 48);
+    defs(end + 1, :) = {sprintf('MeanQ_prev%dd', d), sprintf('Mean Q over previous %d d (m3/s)', d), ...
+        arrayfun(@(s) mean(Qa(max(1, s - w):s - 1), 'omitnan'), startIdx)}; %#ok<SAGROW>
+end
+isEnd = false(size(Qa)); isEnd(ev.EndIdx) = true;
+defs(end + 1, :) = {'DaysSincePrevEventEnd', 'Time since end of previous detected event (d)', ...
+    daysSinceLast(time, startIdx, repmat({isEnd}, nA, 1))};
+defs(end + 1, :) = {'Qstart', 'Discharge at event start, Qstart (m3/s)', ev.Qstart(ca) * qMed};
+defs(end + 1, :) = {'Qpeak', 'Peak discharge, Qpeak (m3/s)', qPeakA};
+defs(end + 1, :) = {'Load_t_P50', 'Event sediment load, median (t)', events.Load_t_P50(ca)};
+
+hA = HImid(ca);
+rng(1)
+nD = size(defs, 1);
+[nUsed, vMin, vMed, vMax, rho, pPerm] = deal(nan(nD, 1));
+for i = 1:nD
+    v = defs{i, 3}; ok = ~isnan(v) & ~isnan(hA);
+    nUsed(i) = sum(ok);
+    vMin(i) = min(v(ok)); vMed(i) = median(v(ok)); vMax(i) = max(v(ok));
+    [rho(i), pPerm(i)] = spearmanPerm(v(ok), hA(ok), nPerm);
+end
+tableS1 = table(defs(:, 2), nUsed, round(vMin, 2), round(vMed, 2), round(vMax, 2), round(rho, 2), round(pPerm, 4), ...
+    'VariableNames', {'Measure', 'N', 'Min', 'Median', 'Max', 'SpearmanRho', 'P_permutation'});
+disp(tableS1)
+writetable(tableS1, fullfile(paths.tables, 'tableS1_antecedent_hysteresis.csv'));
+
+gap = defs{1, 3};
+early = gap < 7;
+mon = month(ev.Start(ca));
+winter = mon >= 10 | mon <= 3;
+fprintf(['Primary interval %.2f-%.2f d (median %.2f). Median HImid %.2f within 7 d of a flow peak (n = %d), ' ...
+    '%.2f after longer intervals (n = %d)\n'], min(gap), max(gap), median(gap), median(hA(early)), sum(early), ...
+    median(hA(~early)), sum(~early));
+fprintf('Median HImid %.2f October-March (n = %d), %.2f April-September (n = %d)\n', ...
+    median(hA(winter)), sum(winter), median(hA(~winter)), sum(~winter));
+[~, pkAll] = findpeaks(Qa, 'MinPeakProminence', antecedentProminence);
+inEvent = arrayfun(@(p) any(ev.StartIdx <= p & p <= ev.EndIdx), pkAll);
+fprintf('Flow peaks with prominence >= %g m3/s: %d, of which %d lie within a detected event\n', ...
+    antecedentProminence, numel(pkAll), sum(inEvent));
+antecedent = table(ca, ev.Start(ca), round(hA, 2), cls(ca), 'VariableNames', {'Event', 'Start', 'HImid', 'Class'});
+for i = 1:nD
+    antecedent.(defs{i, 1}) = round(defs{i, 3}, 3);
+end
+writetable(antecedent, fullfile(paths.diagnostics, 'event_antecedent.csv'));
+
 %% Figure: loops of the largest classified events, and HImean against size
 
 classified = cls ~= "Not classified";
@@ -358,6 +458,27 @@ for i = 1:numel(q) - 1
         return
     end
 end
+end
+
+function d = daysSinceLast(time, startIdx, masks)
+% Days from the last true element of masks{j} before startIdx(j) to
+% time(startIdx(j)); NaN if there is none.
+d = nan(numel(startIdx), 1);
+for j = 1:numel(startIdx)
+    i = find(masks{j}(1:startIdx(j) - 1), 1, 'last');
+    if ~isempty(i), d(j) = days(time(startIdx(j)) - time(i)); end
+end
+end
+
+function [rho, p] = spearmanPerm(x, y, nPerm)
+% Spearman correlation with a two-sided permutation p-value.
+rho = corr(x(:), y(:), 'Type', 'Spearman');
+rx = tiedrank(x(:)); ry = tiedrank(y(:));
+rx = rx - mean(rx); ry = ry - mean(ry);
+ny = numel(ry);
+[~, perm] = sort(rand(ny, nPerm));   % each column a random permutation
+r = (rx' * ry(perm)) ./ (norm(rx) * norm(ry));
+p = (sum(abs(r) >= abs(rho) - 1e-12) + 1) / (nPerm + 1);
 end
 
 function i = ifEmpty(x)

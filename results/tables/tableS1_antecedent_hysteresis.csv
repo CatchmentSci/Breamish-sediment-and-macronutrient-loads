@@ -1,0 +1,15 @@
+Measure,N,Min,Median,Max,SpearmanRho,P_permutation
+"Time since previous flow peak, prominence >= 0.5 m3/s (d)",28,0.73,3.63,31.08,0.63,0.0004
+"Time since previous flow peak, prominence >= 0.25 m3/s (d)",28,0.23,3.27,25.08,0.48,0.0096
+"Time since previous flow peak, prominence >= 1 m3/s (d)",28,0.73,3.89,40.38,0.66,0.0001
+"Time since Q last >= 0.5 x event peak (d)",28,0.02,6.67,181.71,0.74,0
+"Time since Q last >= 1 x event peak (d)",26,0.44,11.28,181.85,0.73,0.0001
+"Time since Q last >= Q10 (2.8 m3/s) (d)",28,0.02,5.93,44.17,0.67,0.0001
+"Time since Q last >= Q5 (5.2 m3/s) (d)",28,0.02,10.69,85.06,0.59,0.0014
+"Mean Q over previous 3 d (m3/s)",28,0.1,0.97,6.06,-0.68,0
+"Mean Q over previous 7 d (m3/s)",28,0.08,1.15,9.47,-0.67,0.0001
+"Mean Q over previous 14 d (m3/s)",28,0.12,1.33,5.95,-0.46,0.0147
+"Time since end of previous detected event (d)",28,0.04,3.47,39.88,0.65,0.0004
+"Discharge at event start, Qstart (m3/s)",28,0.2,1.1,5.58,-0.43,0.0225
+"Peak discharge, Qpeak (m3/s)",28,1.26,5.74,61.89,0.29,0.1314
+"Event sediment load, median (t)",28,0.48,6.83,849.45,0.46,0.0127
