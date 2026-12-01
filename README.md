@@ -90,7 +90,7 @@ docs/                    method notes and checks
 All inputs are in `data/`, about 25 MB. `data/README.md` gives the source, coverage, units and licence of each file.
 - **EA data:** Open Government Licence.
 - **Sonde record:** Environment Agency, station E02569A. The turbidity is also published by the EA under the Open Government Licence; the stage is not.
-- **Cross-section and UKCEH data:** belong to the project partners.
+- **Cross-section and UKCEH data:** belong to the researchers or project partners.
 - See the notes on sources and permissions in `data/README.md`.
 
 ## Software
