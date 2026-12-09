@@ -21,7 +21,8 @@ function ev = detectEvents(time, Q, opt)
 % qScale = 0.046 / manningNMedian() when Q is at the reference n (0.046), so
 % the thresholds apply to discharge at the adopted median n, as reported in
 % the article; the returned Qstart and Qpeak stay in the units of Q.
-% Missing discharge is never bridged. RiseObserved is false where a gap
+% Missing discharge is never bridged: peaks are sought separately in each
+% gap-free stretch of the record. RiseObserved is false where a gap
 % cuts the search for the start (e.g. the rise fell in a stage gap);
 % FallComplete is false where the event ends at the next storm, a gap or
 % the time limit rather than the recession threshold.
@@ -36,10 +37,21 @@ for f = fieldnames(defaults)'
 end
 Q = Q * opt.qScale;
 step = median(minutes(diff(time))) / 60;   % hours
-valid = find(~isnan(Q));
-[~, pk] = findpeaks(Q(valid), 'MinPeakProminence', opt.minProminence, ...
-    'MinPeakDistance', round(opt.minSeparationHours / step));
-pk = valid(pk);
+% Peaks are found within each gap-free stretch, so that the values either
+% side of a gap are never treated as neighbours.
+Q = Q(:);
+edge = diff([false; ~isnan(Q); false]);
+runStart = find(edge == 1);
+runEnd = find(edge == -1) - 1;
+minDist = round(opt.minSeparationHours / step);
+pk = zeros(0, 1);
+for r = 1:numel(runStart)
+    idx = (runStart(r):runEnd(r))';
+    if numel(idx) < 3, continue; end
+    [~, p] = findpeaks(Q(idx), 'MinPeakProminence', opt.minProminence, ...
+        'MinPeakDistance', min(minDist, numel(idx) - 2));
+    pk = [pk; idx(p(:))];
+end
 n = numel(pk);
 [s, e] = deal(nan(n, 1));
 [riseObserved, fallComplete] = deal(false(n, 1));

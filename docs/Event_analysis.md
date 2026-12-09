@@ -51,6 +51,7 @@ The thresholds are stated choices, not fitted values.
 - **Flagged, kept.** One event had no downstream response: 4 December 2024 (non-discernible). It may be a local or short-lived rise attenuated before Weetwood.
 - **Close to the threshold.** Six small storms rise by more than 1 m³/s at n = 0.046 but by less than 1 m³/s at the median n, and so are not events: 18 February, 2 and 6 September, 19 October and 18 December 2024, and 23 March 2025 (together about 12 t).
 - **No stage artefacts.** No event shows abrupt stage steps or stuck values.
+- **Gaps are not bridged.** Peaks are sought separately in each gap-free stretch of discharge (`detectEvents.m`). An earlier version searched the record with gaps removed, so the values either side of a gap were treated as neighbours. That produced one spurious, unclassified event on 24 January 2025 (0.6 t) across two short stage gaps.
 
 ## 3. Should events with modelled discharge be included?
 
@@ -69,7 +70,7 @@ The thresholds are stated choices, not fitted values.
 
 ## 4. Results
 
-**Events.** 45 events between 10 January 2024 and 31 May 2025, 34 of them in the TIMS deployment. Of the 14 selected storms (`p05_load_bootstrap.m`, `Load_bootstrap.md`), 12 pass the event rules; these are the 12 events of Table 5 of the article. The other two, 18 February 2024 and 23 March 2025, rise by less than 1 m³/s at the median n.
+**Events.** 44 events between 10 January 2024 and 31 May 2025, 34 of them in the TIMS deployment. Of the 14 selected storms (`p05_load_bootstrap.m`, `Load_bootstrap.md`), 12 pass the event rules; these are the 12 events of Table 5 of the article. The other two, 18 February 2024 and 23 March 2025, rise by less than 1 m³/s at the median n.
 
 ### Classes (Table 4 of the article; `table4_hysteresis_classes.csv`)
 
@@ -80,14 +81,14 @@ The thresholds are stated choices, not fitted values.
 | Clockwise figure-of-eight | 1 (1) | 2.0 (1.6–2.6) | 2.0 | 0.1% |
 | Anticlockwise figure-of-eight | 0 | – | – | 0% |
 | Non-discernible | 2 (1) | 0.70 (0.50–0.90) | 0.70 | 0.1% |
-| Not classified | 17 (14) | 54 (39–79) | 13 | 34% |
+| Not classified | 16 (14) | 58 (42–84) | 16 | 34% |
 
-**Why 17 events are not classified**
+**Why 16 events are not classified**
 - 11 have discharge modelled for a stage gap: January, late March – early April, and late May 2024.
 - 2 have sensor fouling or malfunction: 12 and 17 October 2024, which contain suspect windows removed after the downstream-sonde check.
 - 1 has turbidity more than twice the downstream sonde's: 20 October 2024 (2.3×).
 - 1 has more than 10% of turbidity missing or removed (1 January 2025).
-- 2 have a rise that fell in a stage gap (24 January and 20 February 2025).
+- 1 has a rise that fell in a stage gap (20 February 2025).
 
 **Findings**
 - **Clockwise hysteresis dominates.** It accounts for 25 of the 28 classifiable events (89%), and for more than 99% of the sediment load of classified events.

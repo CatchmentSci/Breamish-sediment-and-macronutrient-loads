@@ -115,7 +115,7 @@ With the calibration constrained by site data, Manning's n is the largest single
 
 **Mean load of the 14 selected storms** (median, 5th–95th): **10 t (8.0–13)**.
 
-Class counts and loads for all 45 rule-based events are in `Event_analysis.md`.
+Class counts and loads for all 44 rule-based events are in `Event_analysis.md`.
 
 ### Censored readings
 

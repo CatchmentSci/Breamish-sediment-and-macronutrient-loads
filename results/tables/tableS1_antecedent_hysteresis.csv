@@ -9,7 +9,7 @@ Measure,N,Min,Median,Max,SpearmanRho,P_permutation
 "Mean Q over previous 3 d (m3/s)",28,0.1,0.97,6.06,-0.68,0
 "Mean Q over previous 7 d (m3/s)",28,0.08,1.15,9.47,-0.67,0.0001
 "Mean Q over previous 14 d (m3/s)",28,0.12,1.33,5.95,-0.46,0.0147
-"Time since end of previous detected event (d)",28,0.04,3.47,39.88,0.65,0.0004
+"Time since end of previous detected event (d)",28,0.04,3.83,39.88,0.74,0
 "Discharge at event start, Qstart (m3/s)",28,0.2,1.1,5.58,-0.43,0.0225
 "Peak discharge, Qpeak (m3/s)",28,1.26,5.74,61.89,0.29,0.1314
 "Event sediment load, median (t)",28,0.48,6.83,849.45,0.46,0.0127
