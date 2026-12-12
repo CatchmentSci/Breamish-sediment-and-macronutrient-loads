@@ -81,6 +81,6 @@ The downstream sonde is used to screen the site calibration samples for fouling.
 
 **EA data:** the files in `ea/` may be redistributed under the Open Government Licence.
 
-**Sonde record:** supplied by the Environment Agency. Its turbidity is published by the EA under the Open Government Licence (above). The stage record is not published; the EA's agreement to redistribute it is needed before this repository is made public.
+**Sonde record:** supplied by the Environment Agency and redistributed here with its agreement. The turbidity is also published by the EA under the Open Government Licence (above); the stage record is not published elsewhere.
 
-**Cross-section and UKCEH data:** the cross-section (`sonde/area_rating.xlsx`) and the UKCEH laboratory data (`tims/`) belong to the project partners. Their permission is needed before this repository is made public. If any of these data are to be released separately, for example in a data archive, replace the files with a link and a DOI.
+**Cross-section and UKCEH data:** the cross-section (`sonde/area_rating.xlsx`) and the UKCEH laboratory data (`tims/`) belong to the researchers or project partners and are shared here with their permission. Cite Olszewska et al. (2025) for the UKCEH analyses. For uses beyond reproducing this analysis, contact the authors.
