@@ -36,6 +36,7 @@ Written by `code/run_all.m`. Every file here can be rebuilt from `data/`.
 | `Discharge_n_uncertainty.png` | p08 | Manning's n distributions and load scenarios |
 | `Gauge_comparison.png` | p09 | Sonde discharge against the Weetwood Bridge gauge |
 | `Long_term_loads.png` | p10 | Sediment ratings; sampled flows; annual yields 2000–2024 |
+| `Graphical_abstract.png`, `.jpg`, `.tif` | p12 | **Graphical abstract.** HImid against time since the previous flow peak; estimated long-term and measured load-duration curves |
 
 ## `diagnostics/`: QC and check tables
 
@@ -46,6 +47,8 @@ Written by `code/run_all.m`. Every file here can be rebuilt from `data/`.
 | `qc_windows.csv`, `storm_inventory.csv`, `table5_event_qc.csv`, `qc_sensitivity.csv`, `US_turbidity_QC.csv` | p02 | QC windows, storm inventory, data quality of the selected storms, QC sensitivity, the quality-controlled turbidity record with flags |
 | `ea_ss_turbidity_pairs.csv` | p03 | EA samples paired with sonde turbidity, with the screening applied |
 | `load_bootstrap_variance.csv` | p05 | Share of load variance from each uncertainty source |
+| `load_duration_curve.csv` | p10 | Cumulative share of the estimated 2000–2025 sediment load against % of time the flow is exceeded |
+| `load_duration_curve_sonde.csv` | p12 | The same for the measured (turbidity-derived) load of the monitoring period, Jan 2024 – May 2025 |
 | `events_rule_based.csv`, `storms_in_unfilled_gaps.csv`, `event_antecedent.csv` | p06 | Every detected event; storms missed by stage gaps; antecedent-flow measures of the classified events |
 | `manning_n_samples.csv`, `discharge_n_scenarios.csv` | p08 | Manning's n draws; discharge and load scenarios |
 | `gauge_storm_volumes.csv`, `gauge_comparison_bands.csv`, `gauge_gap_fill.csv`, `gauge_storms_deployment.csv`, `gauge_flow_context.csv` | p09 | Gauge comparison and flow context |

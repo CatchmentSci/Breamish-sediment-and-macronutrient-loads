@@ -20,6 +20,7 @@ steps = {
     'p09_gauge_comparison'       % check against the Weetwood Bridge gauge
     'p10_long_term_loads'        % EA suspended-solids check; 2000-2024 context; annual yields
     'p11_hysteresis_examples'    % example loops for the article's hysteresis figure (Figure 3)
+    'p12_graphical_abstract'     % graphical abstract figure: storm sequences and load-duration curve
     };
 timing = zeros(numel(steps), 1);
 for i = 1:numel(steps)

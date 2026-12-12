@@ -37,7 +37,8 @@
 % data/ea/donor_flow_15min_2000-2023.zip (code/download/download_donor_flow.py).
 %
 % Outputs: results/intermediate/long_term_flow.mat, results/tables/long_term_annual_loads.csv,
-%   results/tables/ea_rating_check.csv, results/figures/Long_term_loads.png
+%   results/tables/ea_rating_check.csv, results/diagnostics/load_duration_curve.csv,
+%   results/figures/Long_term_loads.png
 
 clear; close all
 
@@ -188,6 +189,16 @@ qExceed = prctile(Qload, [90 99]);
 loadAll = toTonnes(sondeRating(Qload), Qload);
 fprintf('Share of 2000-2025 load (sonde rating) at flows exceeded <10%% / <1%% of the time: %.0f%% / %.0f%%\n', ...
     100 * sum(loadAll(Qload >= qExceed(1))) / sum(loadAll), 100 * sum(loadAll(Qload >= qExceed(2))) / sum(loadAll));
+
+% Load-duration curve: cumulative share of the 2000-2025 load carried at or
+% above each flow, against the % of time that flow is exceeded (for the
+% graphical abstract, p12_graphical_abstract.m). Thinned to log-spaced ranks.
+[qDesc, order] = sort(Qload, 'descend');
+pctTime = 100 * (1:numel(qDesc))' / numel(qDesc);
+cumLoadPct = 100 * cumsum(loadAll(order)) / sum(loadAll);
+keep = unique(round(logspace(0, log10(numel(qDesc)), 600)))';
+writetable(table(pctTime(keep), qDesc(keep), cumLoadPct(keep), 'VariableNames', ...
+    {'PctTimeExceeded', 'Q_m3s_n0046', 'CumLoadPct'}), fullfile(paths.diagnostics, 'load_duration_curve.csv'));
 
 % Independent check of the sonde storm concentrations: EA samples at high
 % flow from before the sonde (2000-2021; the site calibration uses 2022-25)

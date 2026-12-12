@@ -19,6 +19,7 @@ This repository contains the MATLAB code and input data used to reproduce the se
 | Table 5: hysteresis index and loads of selected events | `results/tables/table5_events.csv` | p06 |
 | Table 6: sediment, total N and total P loads | `results/tables/load_bootstrap_periods.csv`, `composition_loads_kg_day.csv` | p05, p07 |
 | Figure 3: example hysteresis loops | `results/figures/Hysteresis_examples.png` | p11 |
+| Graphical abstract | `results/figures/Graphical_abstract.png`, `.jpg`, `.tif` (600 dpi) | p12 |
 | Figure 4: P composition loads | `results/figures/Paper_P_kgday_Composition_Total.png` | p07 |
 | Figure 5: inorganic N loads | `results/figures/Paper_N_kgday_Composition.png` | p07 |
 | Hydroclimatic context, EA check, annual yields | `results/tables/annual_yields.csv`, `ea_rating_check.csv`, `long_term_annual_loads.csv` | p10 |
@@ -32,7 +33,7 @@ This repository contains the MATLAB code and input data used to reproduce the se
 code/
 |-- run_all.m            run every step in order
 |-- harehope_setup.m     adds the code to the path; data and results folders
-|-- processing/          p01-p11 analysis steps (scripts)
+|-- processing/          p01-p12 analysis steps (scripts)
 |-- common/              shared functions
 `-- download/            script to rebuild the 2000-2023 EA flow archive
 data/
@@ -60,7 +61,8 @@ docs/                    method notes and checks
 | 7 | `p07_nutrient_composition` | N and P composition loads and figures | `composition_loads_kg_day.csv`, `Paper_*_Composition*.png` |
 | 8 | `p08_discharge_uncertainty` | Manning's n distributions and discharge scenarios | `manning_n_samples.csv`, `Discharge_n_uncertainty.png` |
 | 9 | `p09_gauge_comparison` | Sonde discharge against the Weetwood Bridge gauge; 2024 flow context | `gauge_*.csv`, `Gauge_comparison.png` |
-| 10 | `p10_long_term_loads` | Check against 25 years of EA samples; discharge rebuilt for 2000–2024 from three gauges (Weetwood left out: it drifts); annual and median-year yields | `ea_rating_check.csv`, `long_term_annual_loads.csv`, `annual_yields.csv`, `Long_term_loads.png` |
+| 10 | `p10_long_term_loads` | Check against 25 years of EA samples; discharge rebuilt for 2000–2024 from three gauges (Weetwood left out: it drifts); annual and median-year yields; load-duration curve | `ea_rating_check.csv`, `long_term_annual_loads.csv`, `annual_yields.csv`, `load_duration_curve.csv`, `Long_term_loads.png` |
+| 12 | `p12_graphical_abstract` | Graphical abstract figure: hysteresis strength against time since the previous flow peak; estimated long-term and measured load-duration curves | `Graphical_abstract.png`, `.jpg`, `.tif`, `load_duration_curve_sonde.csv` |
 | 11 | `p11_hysteresis_examples` | Example loops for the article's hysteresis figure (one per class) | `Hysteresis_examples.png`, `hysteresis_examples.csv` |
 
 **Shared functions** (`code/common`)
